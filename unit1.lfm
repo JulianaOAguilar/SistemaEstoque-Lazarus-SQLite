@@ -1,0 +1,123 @@
+object Form1: TForm1
+  Left = 2750
+  Height = 728
+  Top = 323
+  Width = 609
+  Caption = 'Sistema de Controle de Estoque'
+  ClientHeight = 728
+  ClientWidth = 609
+  DesignTimePPI = 115
+  OnCreate = FormCreate
+  LCLVersion = '3.0.0.3'
+  object editCodigo: TEdit
+    Left = 80
+    Height = 31
+    Top = 96
+    Width = 416
+    TabOrder = 0
+    OnChange = editCodigoChange
+  end
+  object Label1: TLabel
+    Left = 80
+    Height = 19
+    Top = 64
+    Width = 54
+    Caption = 'Codigo:'
+  end
+  object editNome: TEdit
+    Left = 82
+    Height = 31
+    Top = 160
+    Width = 416
+    TabOrder = 1
+  end
+  object Label2: TLabel
+    Left = 80
+    Height = 19
+    Top = 136
+    Width = 130
+    Caption = 'Nome do produto:'
+  end
+  object editQuantidade: TEdit
+    Left = 80
+    Height = 31
+    Top = 232
+    Width = 416
+    TabOrder = 2
+  end
+  object btnCadastrar: TButton
+    Left = 80
+    Height = 30
+    Top = 280
+    Width = 162
+    Caption = 'Cadastrar Produto'
+    TabOrder = 3
+    OnClick = btnCadastrarClick
+  end
+  object listarProdutos: TListBox
+    Left = 80
+    Height = 200
+    Top = 336
+    Width = 418
+    ItemHeight = 0
+    TabOrder = 4
+    TopIndex = -1
+  end
+  object Label4: TLabel
+    Left = 83
+    Height = 19
+    Top = 24
+    Width = 192
+    Caption = 'CADASTRO DE PRODUTOS'
+  end
+  object btnExcluir: TButton
+    Left = 83
+    Height = 30
+    Top = 552
+    Width = 160
+    Caption = 'Excluir Produto'
+    TabOrder = 5
+    OnClick = btnExcluirClick
+  end
+  object Label3: TLabel
+    Left = 80
+    Height = 19
+    Top = 208
+    Width = 87
+    Caption = 'Quantidade:'
+  end
+  object ConexaoSQLite: TSQLite3Connection
+    Connected = False
+    LoginPrompt = False
+    DatabaseName = 'estoque.db'
+    KeepConnection = False
+    Transaction = Transacao
+    AlwaysUseBigint = False
+    Left = 80
+    Top = 680
+  end
+  object Transacao: TSQLTransaction
+    Active = False
+    Database = ConexaoSQLite
+    Left = 32
+    Top = 688
+  end
+  object Queryprodutos: TSQLQuery
+    FieldDefs = <>
+    Database = ConexaoSQLite
+    Transaction = Transacao
+    SQL.Strings = (
+      'CREATE TABLE IF NOT EXISTS produtos ('
+      '    id INTEGER PRIMARY KEY AUTOINCREMENT,'
+      '    codigo TEXT NOT NULL UNIQUE,'
+      '    nome TEXT NOT NULL,'
+      '    quantidade INTEGER NOT NULL'
+      ');'
+      ''
+    )
+    Params = <>
+    Macros = <>
+    Left = 144
+    Top = 680
+  end
+end
